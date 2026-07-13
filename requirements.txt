@@ -48,3 +48,6 @@ pytest-asyncio
 # TestClient import when only classic httpx is present. Runtime code keeps
 # using `httpx` above; this is test-client only.
 httpx2
+# Headed, persistent browser fallback for Ads Manager when Marketing API
+# credentials are not configured. Uses the user's installed Chrome channel.
+playwright>=1.55,<2.0

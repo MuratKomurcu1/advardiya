@@ -1,8 +1,8 @@
 {
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/pewdiepie-archdaemon/odysseus.git"
-  },
+  "name": "advardiya",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first advertising operations workspace",
   "devDependencies": {
     "@antithesishq/bombadil": "^0.6.1"
   }

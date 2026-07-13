@@ -119,9 +119,9 @@ logger = logging.getLogger(__name__)
 # and passed to FastAPI so we can use the modern context-manager lifecycle
 # instead of the deprecated @app.on_event("startup"/"shutdown") decorators.
 app = FastAPI(
-    title="AI Chat Application",
-    description="Comprehensive AI chat with memory, research, and multi-modal capabilities",
-    version="1.0.0",
+    title="AdVardiya",
+    description="Local advertising operations and Codex workspace",
+    version="0.1.0",
 )
 
 # ========= CORS =========
@@ -827,6 +827,11 @@ app.include_router(setup_webhook_routes(webhook_manager, auth_manager, session_m
 from routes.api_token_routes import setup_api_token_routes
 app.include_router(setup_api_token_routes())
 
+# AdVardiya Meta advertising operations. All write actions use a short-lived
+# preview/confirmation token before the Marketing API is called.
+from routes.meta_ads_routes import setup_meta_ads_routes
+app.include_router(setup_meta_ads_routes())
+
 logger.info("Webhook & API token routes initialized")
 
 # Notes (Google Keep-style notes/todos)
@@ -866,6 +871,11 @@ app.include_router(setup_companion_routes())
 
 @app.get("/")
 async def serve_index(request: Request):
+    return serve_html_with_nonce(request, abs_join(BASE_DIR, "static/ads.html"))
+
+
+@app.get("/workspace")
+async def serve_workspace(request: Request):
     static_path = abs_join(BASE_DIR, "static/index.html")
     if os.path.exists(static_path):
         return serve_html_with_nonce(request, static_path)

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161a17">
+  <title>AdVardiya | Reklam Operasyon Merkezi</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23167b54'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-size='25' font-weight='700' fill='white'%3EAV%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/meta-ads.css">
+  <script type="module" src="/static/js/meta-ads.js"></script>
+</head>
+<body>
+  <div class="app-frame">
+    <aside class="side-nav" id="side-nav">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">AV</div>
+        <div class="brand-name"><strong>AdVardiya</strong><span>Reklam operasyonları</span></div>
+        <button class="icon-button mobile-only" id="close-nav" title="Menüyü kapat" aria-label="Menüyü kapat">×</button>
+      </div>
+
+      <nav class="nav-list" aria-label="Ana menü">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">⌁</span><span>Genel Bakış</span></button>
+        <button class="nav-item" data-view="campaigns"><span class="nav-icon">▤</span><span>Kampanyalar</span></button>
+        <button class="nav-item" data-view="audiences"><span class="nav-icon">◎</span><span>Hedef Kitleler</span></button>
+        <button class="nav-item" data-view="copy"><span class="nav-icon">✎</span><span>Metin Masası</span></button>
+        <button class="nav-item" data-view="connection"><span class="nav-icon">⇄</span><span>Bağlantı</span></button>
+      </nav>
+
+      <div class="side-footer">
+        <a href="/workspace" class="workspace-link"><span>◇</span><span>Çalışma alanı</span></a>
+        <div class="owner-line"><span class="owner-avatar">MK</span><span><strong>Murat Kömürcü</strong><small>Ürün sahibi</small></span></div>
+      </div>
+    </aside>
+
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <button class="icon-button mobile-only" id="open-nav" title="Menüyü aç" aria-label="Menüyü aç">☰</button>
+        <div>
+          <p class="section-kicker">OPERASYON MERKEZİ</p>
+          <h1 id="page-title">Genel Bakış</h1>
+        </div>
+        <div class="top-actions">
+          <div class="connection-pill" id="connection-pill"><i></i><span>Kontrol ediliyor</span></div>
+          <button class="icon-button" id="refresh-view" title="Verileri yenile" aria-label="Verileri yenile">↻</button>
+        </div>
+      </header>
+
+      <div class="notice hidden" id="global-notice" role="status"></div>
+
+      <section class="view active" data-view-panel="overview">
+        <div class="view-heading">
+          <div><h2>Dünkü performans</h2><p id="report-date">Hesap verileri hazırlanıyor</p></div>
+          <button class="secondary-button" id="explain-report">Codex ile yorumla</button>
+        </div>
+
+        <div class="metric-grid">
+          <article class="metric-card"><span>Harcama</span><strong id="metric-spend">—</strong><small id="change-spend">—</small></article>
+          <article class="metric-card"><span>ROAS</span><strong id="metric-roas">—</strong><small id="change-roas">—</small></article>
+          <article class="metric-card"><span>Satın alma</span><strong id="metric-purchases">—</strong><small id="change-purchases">—</small></article>
+          <article class="metric-card"><span>CPA</span><strong id="metric-cpa">—</strong><small id="change-cpa">—</small></article>
+          <article class="metric-card"><span>CTR</span><strong id="metric-ctr">—</strong><small id="change-ctr">—</small></article>
+          <article class="metric-card"><span>Frekans</span><strong id="metric-frequency">—</strong><small id="change-frequency">—</small></article>
+        </div>
+
+        <div class="overview-grid">
+          <section class="plain-section">
+            <div class="section-title"><h3>Vardiya notları</h3><span>Otomatik eşikler</span></div>
+            <div class="observation-list" id="observation-list"><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+          </section>
+          <section class="plain-section">
+            <div class="section-title"><h3>Hesap durumu</h3><span id="account-timezone">—</span></div>
+            <dl class="account-facts">
+              <div><dt>Hesap</dt><dd id="account-name">—</dd></div>
+              <div><dt>Para birimi</dt><dd id="account-currency">—</dd></div>
+              <div><dt>Bağlantı</dt><dd id="account-mode">—</dd></div>
+              <div><dt>Codex</dt><dd id="codex-mode">—</dd></div>
+            </dl>
+          </section>
+        </div>
+
+        <section class="codex-output hidden" id="analysis-output-wrap">
+          <div class="section-title"><h3>Codex değerlendirmesi</h3><button class="text-button" data-close-output="analysis-output-wrap">Kapat</button></div>
+          <pre id="analysis-output"></pre>
+        </section>
+      </section>
+
+      <section class="view" data-view-panel="campaigns">
+        <div class="view-heading">
+          <div><h2>Kampanyalar</h2><p>Durum ve bütçe değişiklikleri onaydan sonra uygulanır.</p></div>
+          <button class="primary-button" id="new-campaign">Yeni kampanya taslağı</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Kampanya</th><th>Hedef</th><th>Durum</th><th>Bütçe</th><th>Güncellendi</th><th></th></tr></thead>
+            <tbody id="campaign-table"><tr><td colspan="6" class="empty-cell">Kampanyalar yükleniyor…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="audiences">
+        <div class="view-heading">
+          <div><h2>Hedef Kitleler</h2><p>Kayıtlı kitleleri inceleyin ve onaylı tanımlar oluşturun.</p></div>
+          <button class="primary-button" id="new-audience">Kitle tanımı hazırla</button>
+        </div>
+        <div class="audience-list" id="audience-list"><div class="empty-state">Hedef kitleler yükleniyor…</div></div>
+      </section>
+
+      <section class="view" data-view-panel="copy">
+        <div class="view-heading"><div><h2>Metin Masası</h2><p>API anahtarı kullanmadan yerel Codex oturumunuzla reklam taslakları üretin.</p></div></div>
+        <div class="copy-layout">
+          <form class="copy-form" id="copy-form">
+            <label>Ürün veya hizmet<textarea id="copy-product" required placeholder="Ne satıyoruz? Temel özellikleri yazın."></textarea></label>
+            <label>Hedef kitle<textarea id="copy-audience" required placeholder="Kime hitap ediyoruz?"></textarea></label>
+            <label>Doğrulanmış teklif<input id="copy-offer" placeholder="Varsa fiyat, indirim veya kampanya koşulu"></label>
+            <label>Doğrulanmış bilgiler<textarea id="copy-facts" placeholder="İçerik, teslimat, garanti gibi kanıtlanabilir bilgiler"></textarea></label>
+            <label>Ton<select id="copy-tone"><option>Doğal, güven veren ve doğrudan</option><option>Enerjik ve satış odaklı</option><option>Uzman ve açıklayıcı</option><option>Sade ve premium</option></select></label>
+            <button class="primary-button full-width" type="submit" id="generate-copy">3 taslak üret</button>
+          </form>
+          <section class="copy-result">
+            <div class="section-title"><h3>Codex çıktısı</h3><button class="text-button" id="copy-result-button" disabled>Kopyala</button></div>
+            <pre id="copy-output">Ürün ve hedef kitle bilgilerini girerek başlayın.</pre>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" data-view-panel="connection">
+        <div class="view-heading"><div><h2>Bağlantı</h2><p>Resmî API veya kalıcı Playwright tarayıcı oturumu kullanın.</p></div></div>
+        <div class="connection-grid">
+          <section class="connection-option">
+            <span class="option-index">01</span><h3>Marketing API</h3><p>Yapılandırılmış raporlama ve güvenilir reklam işlemleri için önerilen bağlantı.</p>
+            <div class="status-row"><span>Durum</span><strong id="api-status">Kontrol ediliyor</strong></div>
+            <code>META_ACCESS_TOKEN<br>META_AD_ACCOUNT_ID</code>
+          </section>
+          <section class="connection-option">
+            <span class="option-index">02</span><h3>Playwright Tarayıcı</h3><p>Token yoksa Ads Manager’ı görünür Chrome penceresinde açar ve oturumu yalnız bu bilgisayarda saklar.</p>
+            <div class="status-row"><span>Durum</span><strong id="browser-status">Kapalı</strong></div>
+            <div class="button-row"><button class="primary-button" id="open-browser">Tarayıcıyı aç</button><button class="secondary-button" id="close-browser">Kapat</button></div>
+          </section>
+          <section class="connection-option">
+            <span class="option-index">03</span><h3>Yerel Codex</h3><p>Analiz ve reklam metni üretimi mevcut Codex/ChatGPT oturumunuzla çalışır; OpenAI API anahtarı gerekmez.</p>
+            <div class="status-row"><span>Durum</span><strong id="local-codex-status">Kontrol ediliyor</strong></div>
+            <code>codex login<br>codex exec</code>
+          </section>
+        </div>
+        <section class="browser-preview hidden" id="browser-preview"><div class="section-title"><h3>Görünür tarayıcı içeriği</h3><button class="secondary-button" id="read-browser">Yenile</button></div><pre id="browser-text"></pre></section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="confirm-dialog"><span class="warning-mark">!</span><h2 id="confirm-title">İşlemi onaylayın</h2><p id="confirm-summary"></p><pre id="confirm-payload"></pre><div class="dialog-actions"><button class="secondary-button" id="cancel-action">Vazgeç</button><button class="danger-button" id="confirm-action">Onayla ve uygula</button></div></div>
+  </div>
+  <div class="modal-backdrop hidden" id="draft-modal" role="dialog" aria-modal="true" aria-labelledby="draft-title">
+    <form class="draft-dialog" id="draft-form">
+      <div class="draft-dialog-header">
+        <div><span class="form-kicker" id="draft-kicker">YEREL TASLAK</span><h2 id="draft-title">Kampanya taslağı</h2><p id="draft-description">Kampanya düzeyindeki temel bilgileri kaydedin.</p></div>
+        <button class="icon-button" id="close-draft" type="button" title="Kapat" aria-label="Kapat">×</button>
+      </div>
+      <input type="hidden" id="draft-id">
+      <input type="hidden" id="draft-kind">
+      <div class="draft-fields" id="campaign-draft-fields">
+        <label>Kampanya adı<input id="campaign-draft-name" maxlength="200" required placeholder="Örn. Temmuz satış kampanyası"></label>
+        <div class="form-grid">
+          <label>Kampanya amacı<select id="campaign-draft-objective"><option value="OUTCOME_SALES">Satış</option><option value="OUTCOME_LEADS">Potansiyel müşteri</option><option value="OUTCOME_TRAFFIC">Trafik</option><option value="OUTCOME_ENGAGEMENT">Etkileşim</option><option value="OUTCOME_AWARENESS">Bilinirlik</option><option value="OUTCOME_APP_PROMOTION">Uygulama tanıtımı</option></select></label>
+          <label>Özel reklam kategorisi<select id="campaign-draft-category"><option value="">Yok</option><option value="CREDIT">Kredi</option><option value="EMPLOYMENT">İstihdam</option><option value="HOUSING">Konut</option><option value="ISSUES_ELECTIONS_POLITICS">Sosyal konular / seçim / siyaset</option></select></label>
+        </div>
+        <label>Operasyon notları<textarea id="campaign-draft-notes" maxlength="3000" placeholder="Bütçe, tarih, dönüşüm olayı ve kreatif planını not edin."></textarea></label>
+      </div>
+      <div class="draft-fields hidden" id="audience-draft-fields">
+        <label>Kitle adı<input id="audience-draft-name" maxlength="200" required placeholder="Örn. Türkiye 25-44 yeniden pazarlama"></label>
+        <label>Açıklama<textarea id="audience-draft-description" maxlength="1000" placeholder="Bu kitlenin kullanım amacını yazın."></textarea></label>
+        <div class="form-grid three">
+          <label>Ülkeler<input id="audience-draft-countries" required placeholder="TR, DE" value="TR"></label>
+          <label>Minimum yaş<input id="audience-draft-age-min" type="number" min="18" max="65" value="18"></label>
+          <label>Maksimum yaş<input id="audience-draft-age-max" type="number" min="18" max="65" value="65"></label>
+        </div>
+        <label>Gelişmiş targeting JSON<textarea class="code-input" id="audience-draft-targeting" spellcheck="false" placeholder='{"geo_locations":{"countries":["TR"]},"age_min":18,"age_max":65}'></textarea><small>Konum ve yaş alanları bu JSON’a işlenir. Meta’nın desteklediği diğer targeting alanlarını ekleyebilirsiniz.</small></label>
+      </div>
+      <div class="draft-dialog-footer">
+        <button class="secondary-button hidden" id="delete-draft" type="button">Taslağı sil</button>
+        <span class="footer-spacer"></span>
+        <button class="secondary-button" id="cancel-draft" type="button">Vazgeç</button>
+        <button class="secondary-button" type="submit" data-draft-submit="save">Kaydet</button>
+        <button class="primary-button" type="submit" data-draft-submit="transfer">Kaydet ve Meta’ya aktar</button>
+      </div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

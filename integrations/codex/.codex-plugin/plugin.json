@@ -1,22 +1,23 @@
 {
-  "name": "odysseus",
+  "name": "advardiya",
   "version": "0.1.1",
-  "description": "Connect Codex to a scoped Odysseus instance.",
+  "description": "Connect Codex to scoped AdVardiya advertising operations.",
   "author": {
-    "name": "Odysseus"
+    "name": "Murat Komurcu"
   },
   "skills": "./skills/",
   "interface": {
-    "displayName": "Odysseus",
-    "shortDescription": "Use scoped Odysseus tools from Codex.",
-    "longDescription": "Connects Codex terminal sessions to Odysseus through user-controlled scoped API tokens. Codex must use /api/codex/* endpoints so Odysseus Settings can enforce tool access.",
-    "developerName": "Odysseus",
-    "category": "Productivity",
+    "displayName": "AdVardiya",
+    "shortDescription": "Operate and analyze advertising from local Codex.",
+    "longDescription": "Connects local Codex sessions to AdVardiya through scoped tokens, with a Playwright browser fallback and explicit confirmation for spend-affecting actions.",
+    "developerName": "Murat Komurcu",
+    "category": "Business",
     "capabilities": [
-      "todos",
-      "email",
+      "meta-ads",
+      "campaign-analysis",
+      "playwright-fallback",
       "scoped-api"
     ],
-    "defaultPrompt": "Use Odysseus only through configured scoped access. Check capabilities before reading or writing data."
+    "defaultPrompt": "Use AdVardiya for advertising operations. Check capabilities first and require explicit confirmation immediately before any spend-affecting action."
   }
 }

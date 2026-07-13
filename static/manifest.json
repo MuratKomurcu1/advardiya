@@ -1,7 +1,7 @@
 {
-  "name": "Odysseus",
-  "short_name": "Odysseus",
-  "description": "Self-hosted AI chat with memory, documents, and tools",
+  "name": "AdVardiya",
+  "short_name": "AdVardiya",
+  "description": "Local advertising operations and Codex workspace",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

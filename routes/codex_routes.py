@@ -20,6 +20,7 @@ from src.auth_helpers import require_authenticated_request, require_user
 from src.tool_implementations import do_manage_notes
 from src.constants import COOKBOOK_STATE_FILE
 from routes._validators import validate_remote_host, validate_ssh_port
+from services.meta_ads import MetaAdsError, get_meta_ads_service
 
 
 COOKBOOK_READ_SCOPES = {"cookbook:read", "cookbook:launch"}
@@ -35,6 +36,8 @@ CALENDAR_READ_SCOPES = {"calendar:read", "calendar:write"}
 CALENDAR_WRITE_SCOPES = {"calendar:write"}
 DOCS_READ_SCOPES = {"documents:read", "documents:write"}
 DOCS_WRITE_SCOPES = {"documents:write"}
+META_ADS_READ_SCOPES = {"meta_ads:read", "meta_ads:write"}
+META_ADS_WRITE_SCOPES = {"meta_ads:write"}
 WRITE_ACTIONS = {"add", "create", "new", "save", "remind", "update", "delete", "toggle_item", "remove", "remove_item"}
 
 
@@ -208,10 +211,20 @@ def setup_codex_routes(
                     "launch": scoped(COOKBOOK_LAUNCH_SCOPES),
                     "actions": ["tasks", "servers", "output", "serve", "stop"],
                 },
+                "meta_ads": {
+                    "read": scoped(META_ADS_READ_SCOPES),
+                    "write": scoped(META_ADS_WRITE_SCOPES),
+                    "actions": [
+                        "status", "account", "campaigns", "insights", "daily_report",
+                        "audiences", "preview", "execute",
+                    ],
+                    "browser_fallback": True,
+                },
             },
             "safety": {
                 "email_send_requires_confirmation": True,
                 "destructive_actions_should_confirm": True,
+                "meta_ads_writes_require_confirmation_token": True,
             },
         }
 
@@ -226,9 +239,9 @@ def setup_codex_routes(
             for path in sorted(root.rglob("*")):
                 if path.is_dir() or "__pycache__" in path.parts or path.suffix == ".pyc":
                     continue
-                zf.write(path, Path("odysseus") / path.relative_to(root))
+                zf.write(path, Path("advardiya") / path.relative_to(root))
         buf.seek(0)
-        headers = {"Content-Disposition": 'attachment; filename="odysseus-codex-plugin.zip"'}
+        headers = {"Content-Disposition": 'attachment; filename="advardiya-codex-plugin.zip"'}
         return StreamingResponse(buf, media_type="application/zip", headers=headers)
 
     @router.get("/todos")
@@ -875,6 +888,96 @@ def setup_codex_routes(
         except Exception as exc:
             raise HTTPException(500, f"state write failed: {exc}")
         return {"ok": True, "session_id": sess, "host": host or "local"}
+
+    def _raise_meta_error(exc: MetaAdsError):
+        detail: dict[str, Any] = {"message": str(exc)}
+        if exc.code is not None:
+            detail["meta_code"] = exc.code
+        raise HTTPException(exc.status_code, detail)
+
+    @router.get("/meta/status")
+    async def codex_meta_status(request: Request):
+        _scope_owner(request, META_ADS_READ_SCOPES)
+        return get_meta_ads_service().configuration()
+
+    @router.get("/meta/account")
+    async def codex_meta_account(request: Request):
+        _scope_owner(request, META_ADS_READ_SCOPES)
+        try:
+            return await get_meta_ads_service().account()
+        except MetaAdsError as exc:
+            _raise_meta_error(exc)
+
+    @router.get("/meta/campaigns")
+    async def codex_meta_campaigns(request: Request, limit: int = 100):
+        _scope_owner(request, META_ADS_READ_SCOPES)
+        try:
+            return {"data": await get_meta_ads_service().campaigns(limit=max(1, min(limit, 200)))}
+        except MetaAdsError as exc:
+            _raise_meta_error(exc)
+
+    @router.get("/meta/insights")
+    async def codex_meta_insights(
+        request: Request,
+        level: str = "campaign",
+        since: str | None = None,
+        until: str | None = None,
+        date_preset: str = "yesterday",
+        time_increment: int = 1,
+        limit: int = 500,
+    ):
+        _scope_owner(request, META_ADS_READ_SCOPES)
+        try:
+            rows = await get_meta_ads_service().insights(
+                level=level,
+                since=since,
+                until=until,
+                date_preset=date_preset,
+                time_increment=time_increment,
+                limit=max(1, min(limit, 1000)),
+            )
+            return {"data": rows}
+        except MetaAdsError as exc:
+            _raise_meta_error(exc)
+
+    @router.get("/meta/daily-report")
+    async def codex_meta_daily_report(request: Request):
+        _scope_owner(request, META_ADS_READ_SCOPES)
+        try:
+            return await get_meta_ads_service().daily_report()
+        except MetaAdsError as exc:
+            _raise_meta_error(exc)
+
+    @router.get("/meta/audiences")
+    async def codex_meta_audiences(request: Request, limit: int = 100):
+        _scope_owner(request, META_ADS_READ_SCOPES)
+        try:
+            return {"data": await get_meta_ads_service().saved_audiences(limit=max(1, min(limit, 200)))}
+        except MetaAdsError as exc:
+            _raise_meta_error(exc)
+
+    @router.post("/meta/actions/preview")
+    async def codex_meta_preview(request: Request, body: dict[str, Any] = Body(default_factory=dict)):
+        owner = _scope_owner(request, META_ADS_WRITE_SCOPES)
+        try:
+            return await get_meta_ads_service().preview(
+                owner,
+                str(body.get("action") or ""),
+                body.get("payload") if isinstance(body.get("payload"), dict) else {},
+            )
+        except MetaAdsError as exc:
+            _raise_meta_error(exc)
+
+    @router.post("/meta/actions/execute")
+    async def codex_meta_execute(request: Request, body: dict[str, Any] = Body(default_factory=dict)):
+        owner = _scope_owner(request, META_ADS_WRITE_SCOPES)
+        token = str(body.get("confirmation_token") or "").strip()
+        if not token:
+            raise HTTPException(400, "confirmation_token is required")
+        try:
+            return await get_meta_ads_service().execute(owner, token)
+        except MetaAdsError as exc:
+            _raise_meta_error(exc)
 
     return router
 
