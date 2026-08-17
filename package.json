@@ -4,6 +4,6 @@
   "private": true,
   "description": "Local-first advertising operations workspace",
   "devDependencies": {
-    "@antithesishq/bombadil": "^0.6.1"
+    "@antithesishq/bombadil": "^0.7.0"
   }
 }
